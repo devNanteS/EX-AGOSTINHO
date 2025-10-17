@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block conteudo %}
+    <section>
+        <h2> Bem-vindo(a), {{ usuario }}!</h2>
+        <p>Você acessou esta página <strong>{{ visitas }}</strong> vezes nesta sessão.</p>
+    </section>
+
+    <section class="noticias">
+        <h3> Notícias por Categoria</h3>
+
+        <form method="post" action="{{ url_for('noticias') }}">
+            <label for="categoria">Escolha a categoria:</label>
+            <select name="categoria" id="categoria" onchange="this.form.submit()">
+                <option value="Esportes" {% if categoria == 'Esportes' %}selected{% endif %}>Esportes</option>
+                <option value="Entretenimento" {% if categoria == 'Entretenimento' %}selected{% endif %}>Entretenimento</option>
+                <option value="Lazer" {% if categoria == 'Lazer' %}selected{% endif %}>Lazer</option>
+            </select>
+        </form>
+
+        <ul class="lista-noticias">
+            {% for noticia in noticias %}
+                <li><a href="{{ url_for('ver_noticia', titulo=noticia) }}"> {{ noticia }}</a></li>
+            {% endfor %}
+        </ul>
+    </section>
+{% endblock %}

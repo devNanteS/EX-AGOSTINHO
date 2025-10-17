@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block conteudo %}
+    <article class="noticia-detalhe">
+        <h2>{{ titulo }}</h2>
+        <p>Esta é uma simulação da notícia "<strong>{{ titulo }}</strong>".</p>
+        <p>Em breve, o conteúdo completo estará disponível nesta área.</p>
+        <a class="btn-voltar" href="{{ url_for('bemvindo') }}">← Voltar para a página principal</a>
+    </article>
+{% endblock %}

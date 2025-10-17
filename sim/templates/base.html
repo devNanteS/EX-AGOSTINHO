@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ titulo }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="{{ tema }}">
+    <header>
+        <div class="container topo">
+            <div class="usuario">
+                {% if session.get("usuario") %}
+                    <span> Olá, <strong>{{ session["usuario"] }}</strong>!</span>
+                    <a href="{{ url_for('logout') }}">Sair</a>
+                {% endif %}
+            </div>
+            <div class="tema">
+                <form method="post" action="{{ url_for('tema') }}">
+                    Tema:
+                    <select name="tema" onchange="this.form.submit()">
+                        <option value="claro" {% if tema == 'claro' %}selected{% endif %}>Claro</option>
+                        <option value="escuro" {% if tema == 'escuro' %}selected{% endif %}>Escuro</option>
+                    </select>
+                </form>
+            </div>
+        </div>
+        <hr>
+    </header>
+
+    <main class="container">
+        {% block conteudo %}{% endblock %}
+    </main>
+
+    <footer class="container rodape">
+        <hr>
+        <p>Portal de Notícias © 2025</p>
+    </footer>
+</body>
+</html>
